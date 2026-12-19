@@ -14,7 +14,6 @@ import json
 import math
 import random
 import sys
-import time
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 import numpy as np
 import flint
@@ -676,8 +675,6 @@ def verify_inversion_and_tables(b_up: list[float], beta: flint.arb) -> dict:
 
 
 def main() -> int:
-    t0 = time.time()
-
     # 1. Single-qubit |H> / |T> verification
     h_info = verify_H_state()
 
@@ -727,8 +724,6 @@ def main() -> int:
     beta_arb = (flint.arb(4) - 2 * flint.arb(2).sqrt()).log() / flint.arb(2).log()
     comp = verify_inversion_and_tables(b_up, beta_arb)
 
-    elapsed = time.time() - t0
-
     print("=== PC-294 Verification Report ===")
     print(f"H-state: F_S(|H>) = {h_info['FS_H']:.15f}, beta >= {h_info['beta_lo']}")
     print(f"Asymptotic constants (ROUND_FLOOR): ours beta^2/16 >= {h_info['beta2_over_16_lo']}, "
@@ -776,7 +771,6 @@ def main() -> int:
         "random_overlap_pairs": 300,
         "exhaustive_pauli_proj_checks": pp1 + pp2,
         "analytic_t_checked": [16, 2000],
-        "elapsed_s": round(elapsed, 2),
     }
     print("\nSUMMARY_JSON: " + json.dumps(summary))
     return 0
