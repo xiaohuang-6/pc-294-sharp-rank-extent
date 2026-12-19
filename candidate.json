@@ -1,0 +1,18 @@
+{
+  "pc": "PC-294",
+  "short": "sharp-rank-extent",
+  "title_line": "Zero-overhead stabilizer rank-extent bound xi(|v>) <= 2^(2*sqrt(2)*sqrt(k*log2(k))) ||v||^2 yields beta^2/16 n^2/log2(n) unconditional lower bound on chi_delta(|H>^{otimes n}) (18x vs SL Cor 3.6, 2x vs SL Thm 3.5)",
+  "claim": "improvement of the published record",
+  "open_part": "unconditional lower bound on delta-approximate stabilizer rank chi_delta(|H>^{otimes n}) and underlying universal stabilizer rank-extent inequality",
+  "prior_issues": [
+    "#2223",
+    "#2307"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2610.06819",
+    "https://arxiv.org/html/1808.00128",
+    "https://arxiv.org/abs/2106.03214",
+    "https://arxiv.org/abs/2305.10277",
+    "https://arxiv.org/abs/2106.07740"
+  ]
+}
