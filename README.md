@@ -39,4 +39,18 @@ Run `sh verify.sh` in this directory. The recorded output is in [check_output.tx
 
 [Timestamped research trajectory](trace/events.jsonl) includes the recoverable research tool calls, their outputs and final verification. Each row is one pair. Timestamps are in UTC. Earlier screening results need not be part of the proof. Event names beginning with A refer to Antigravity and C to Codex. The last row records a fresh run of the packaged check. Failed attempts are retained where logged. The source harness may have truncated output. External works may be represented by their locators. Private conversation, internal reasoning, unrelated operations, local identifiers and access details are excluded or redacted. Historical commands depend on session state and should not be executed.
 
+## Lean 4.35.0 Formalization (`submission/Solution.lean`)
+
+In addition to the preserved lower-bound proof and verifier above (`proof.md`, `verify.py`, `verify.sh`, `check_output.txt`, `log.md`, `candidate.json`, `trace/events.jsonl` — all kept unchanged), this repository includes a self-contained, kernel-checked Lean 4.35.0 proof in [`submission/Solution.lean`](submission/Solution.lean) (`869525` bytes, `13715` lines, SHA-256 `ca2f9ec7cea1681cf5ff21a132692e8f95814a6dc910a9a3bfe5ee8c3b32a0be`).
+
+- **Theorem proved:** `PC000294.exactRank_improvedUpperExponent` — there exist `a` with `0 ≤ a < Real.log 3 / (4 * Real.log 2)` and `n₀` such that for all `n ≥ n₀`, `hadamardMagicPower n` admits an exact stabilizer expansion of rank `k ≤ 2 ^ (a * n)`.
+- **Attribution:** Independent formalization of the recursive polynomial-interpolation construction of Tang, Zhu, Bai, and Wang (`arXiv:2612.26983v1`), adapted with an explicit rational / pure-tail parameter simplification (`q = 19/25`, `c = 17/1000`, `q_F = 760/983`, `η = 1/1000`, `k₀ = 9`, `ρ_tail = 7.9`, `K_cap = 2000`, `ε = 1/20000`, `C_Z = 240 * 140000^5`), `PowerSeries ℂ` branches for the trace/balanced interpolation lemma, and `Finset.exists_le_of_sum_le` for the probabilistic expectation bound.
+- **Not proved:** `PC000294.approximateRank_exponentialLowerBound` is not proved and is omitted (no `sorry`).
+- **Hygiene:** Only `import Mathlib` (no `import Challenge`); zero occurrences of `sorry`, `sorryAx`, `admit`, custom `axiom`, `native_decide`, `implemented_by`, `extern`, `skipKernelTC`, `elab_rules`, or `macro_rules`.
+- **Local Lean 4.35.0 / Mathlib / `lake comparator` verdict:**
+  - `{"valid": true, "level": "A", "milestone": "L3", "score": 1}`
+  - `accepted 1/2: ['PC000294.exactRank_improvedUpperExponent']; time all:687s PC000294.exactRank_improvedUpperExponent:468s PC000294.approximateRank_exponentialLowerBound:72s`
+  - `#print axioms PC000294.exactRank_improvedUpperExponent`: `[propext, Classical.choice, Quot.sound]`
+- **Trajectory:** [Redacted Lean formalization trajectory](trace/lean_events.jsonl) records 467 recoverable Antigravity research tool calls and outputs in UTC (separate from the original lower-bound `trace/events.jsonl`; local identifiers, third-party paper text, and dataset verifier/challenge file reads are redacted, and the final `check_local.py` verdict above returned via an asynchronous completion notification).
+
 Original text and data are offered under CC BY 4.0 and original code under Apache-2.0. External sources remain subject to their own terms.
